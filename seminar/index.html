@@ -181,18 +181,18 @@ function show(r,again){cur=r.name;f.hidden=true;
 $('dlp').onclick=function(){var b=this;b.disabled=true;makePdf(cur).then(function(p){save(p,fname(cur,'.pdf'))}).catch(function(){$('inapp').hidden=false}).then(function(){b.disabled=false})};
 $('dli').onclick=function(){var s=$('certImg').src;if(s.indexOf('data:')!=0)return;save(new Blob([bytes(atob(s.split(',')[1]))],{type:'image/jpeg'}),fname(cur,'.jpg'))};
 
-/* คำตอบส่งเข้า Google Form เดิม: รหัสช่อง (entry) เรียงตามลำดับข้อ */
-var GF='https://docs.google.com/forms/d/e/1FAIpQLSdRLmVOyWYSMauqHuPS0eUfyOYRbKFRCN6aRvj2kuixgFHXsw/formResponse';
-var EN={gender:144378260,status:264099071,org:1924177918,name:1689128054,email:1136200225,
- s:[706923975,1920842463,375091406,446776548,871050626,1824680268,402771174,1706881395,1559518671,1661944392,1786783309,935368050,966379553,1030839655,856940058,2137602116,159391822,762198667,505064518,1391827819,2039648837],
- c:[502367803,1529033668,1170983774]};
+/* คำตอบส่งเข้า Google Form: รหัสช่อง (entry) เรียงตามลำดับข้อ */
+var GF='https://docs.google.com/forms/d/e/1FAIpQLScmbt3NTcZ1eGFktwZdmZyidg2KWhanvBCZGYumiSycjFdwGA/formResponse';
+var EN={gender:2032750893,status:1520362139,org:287904033,name:1766123830,email:859945780,
+ s:[1849396785,879486048,2049008178,174889590,1299289450,1300481436,2005131170,1532158843,926629641,1335625638,133373896,24410442,10954983,1600427814,1761644869,197448593,967729656,1844964768,366904710,1521410807,1026870639],
+ c:[468163463,1312489042,1254150828]};
 function payload(){var p=new URLSearchParams(),a=function(k,v){p.append('entry.'+k,v)};
  a(EN.gender,val('gender'));
- if(rv('status')=='อื่น ๆ'){a(EN.status,'__other_option__');a(EN.status+'.other_option_response',clean($('other').value))}else a(EN.status,rv('status'));
+ a(EN.status,val('status'));
  a(EN.org,val('org'));EN.s.forEach(function(k,i){a(k,rv('s'+i))});
  EN.c.forEach(function(k,i){var t=$('c'+i).value.trim();if(t)a(k,t)});
- a(EN.name,val('name'));a(EN.email,val('email'));p.append('fvv','1');p.append('pageHistory','0,1,2,3,4,5,6,7');return p}
-var KEY='cert-fuenfuwai-2569';
+ a(EN.name,val('name'));a(EN.email,val('email'));p.append('fvv','1');p.append('pageHistory','0');return p}
+var KEY='cert-fuenfuwai-2569b';
 f.addEventListener('submit',function(e){e.preventDefault();var bad=[];
  ALL.forEach(function(k){var m=check(k);mark(k,m);if(m)bad.push(k)});
  if(bad.length){$('ferr').textContent='ยังตอบไม่ครบ '+bad.length+' ข้อ';f.querySelector('[data-k="'+bad[0]+'"]').scrollIntoView({behavior:'smooth',block:'center'});return}
